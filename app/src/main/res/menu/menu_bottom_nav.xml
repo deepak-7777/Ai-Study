@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/dashboardFragment"
+        android:title="@string/dashboard"
+        android:icon="@drawable/ic_email" />
+    <item android:id="@+id/subjectListFragment"
+        android:title="@string/subjects"
+        android:icon="@drawable/ic_person" />
+    <item android:id="@+id/analyticsFragment"
+        android:title="@string/analytics"
+        android:icon="@drawable/ic_arrow_forward" />
+    <item android:id="@+id/revisionFragment"
+        android:title="@string/revision"
+        android:icon="@drawable/ic_check" />
+    <item android:id="@+id/profileFragment"
+        android:title="@string/profile"
+        android:icon="@drawable/ic_avatar_placeholder" />
+</menu>
