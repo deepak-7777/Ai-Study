@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_main"
+    app:startDestination="@id/dashboardFragment">
+
+    <!-- Bottom nav destinations -->
+    <fragment android:id="@+id/dashboardFragment"
+        android:name="com.aistudyos.app.presentation.dashboard.DashboardFragment"
+        android:label="Dashboard">
+        <action android:id="@+id/action_dashboard_to_subjects" app:destination="@id/subjectListFragment" />
+        <action android:id="@+id/action_dashboard_to_revision" app:destination="@id/revisionFragment" />
+        <action android:id="@+id/action_dashboard_to_analytics" app:destination="@id/analyticsFragment" />
+    </fragment>
+
+    <fragment android:id="@+id/subjectListFragment"
+        android:name="com.aistudyos.app.presentation.subject.SubjectListFragment"
+        android:label="Subjects">
+        <action android:id="@+id/action_subjects_to_subjectDetail" app:destination="@id/subjectDetailFragment" />
+    </fragment>
+
+    <fragment android:id="@+id/analyticsFragment"
+        android:name="com.aistudyos.app.presentation.analytics.AnalyticsFragment"
+        android:label="Analytics" />
+
+    <fragment android:id="@+id/revisionFragment"
+        android:name="com.aistudyos.app.presentation.revision.RevisionFragment"
+        android:label="Revision" />
+
+    <fragment android:id="@+id/profileFragment"
+        android:name="com.aistudyos.app.presentation.profile.ProfileFragment"
+        android:label="Profile">
+        <action android:id="@+id/action_profile_to_editProfile" app:destination="@id/editProfileFragment" />
+        <action android:id="@+id/action_profile_to_settings" app:destination="@id/settingsFragment" />
+    </fragment>
+
+    <!-- Nested destinations -->
+    <fragment android:id="@+id/subjectDetailFragment"
+        android:name="com.aistudyos.app.presentation.subject.SubjectDetailFragment"
+        android:label="Subject Detail">
+        <argument android:name="subjectId" app:argType="string" />
+        <action android:id="@+id/action_subjectDetail_to_upload" app:destination="@id/uploadFragment" />
+        <action android:id="@+id/action_subjectDetail_to_chat" app:destination="@id/chatFragment" />
+        <action android:id="@+id/action_subjectDetail_to_materials" app:destination="@id/materialListFragment" />
+    </fragment>
+
+    <fragment android:id="@+id/uploadFragment"
+        android:name="com.aistudyos.app.presentation.material.upload.UploadFragment"
+        android:label="Upload">
+        <argument android:name="subjectId" app:argType="string" />
+    </fragment>
+
+    <fragment android:id="@+id/materialListFragment"
+        android:name="com.aistudyos.app.presentation.material.list.MaterialListFragment"
+        android:label="Materials">
+        <argument android:name="subjectId" app:argType="string" />
+    </fragment>
+
+    <fragment android:id="@+id/materialDetailFragment"
+        android:name="com.aistudyos.app.presentation.material.detail.MaterialDetailFragment"
+        android:label="Material Detail">
+        <argument android:name="materialId" app:argType="string" />
+        <action android:id="@+id/action_materialDetail_to_chat" app:destination="@id/chatFragment" />
+        <action android:id="@+id/action_materialDetail_to_notes" app:destination="@id/notesDetailFragment" />
+        <action android:id="@+id/action_materialDetail_to_quizStart" app:destination="@id/quizStartFragment" />
+    </fragment>
+
+    <fragment android:id="@+id/chatFragment"
+        android:name="com.aistudyos.app.presentation.chat.ChatFragment"
+        android:label="Chat">
+        <argument android:name="materialId" app:argType="string" android:defaultValue="@null" app:nullable="true" />
+        <argument android:name="subjectId" app:argType="string" android:defaultValue="@null" app:nullable="true" />
+    </fragment>
+
+    <fragment android:id="@+id/notesDetailFragment"
+        android:name="com.aistudyos.app.presentation.notes.NotesDetailFragment"
+        android:label="Notes">
+        <argument android:name="materialId" app:argType="string" />
+    </fragment>
+
+    <fragment android:id="@+id/quizStartFragment"
+        android:name="com.aistudyos.app.presentation.quiz.QuizStartFragment"
+        android:label="Quiz Start">
+        <argument android:name="materialId" app:argType="string" />
+        <action android:id="@+id/action_quizStart_to_quizPlay" app:destination="@id/quizPlayFragment" />
+    </fragment>
+
+    <fragment android:id="@+id/quizPlayFragment"
+        android:name="com.aistudyos.app.presentation.quiz.QuizPlayFragment"
+        android:label="Quiz">
+        <action android:id="@+id/action_quizPlay_to_quizResult" app:destination="@id/quizResultFragment" />
+    </fragment>
+
+    <fragment android:id="@+id/quizResultFragment"
+        android:name="com.aistudyos.app.presentation.quiz.QuizResultFragment"
+        android:label="Results" />
+
+    <fragment android:id="@+id/editProfileFragment"
+        android:name="com.aistudyos.app.presentation.profile.EditProfileFragment"
+        android:label="Edit Profile" />
+
+    <fragment android:id="@+id/settingsFragment"
+        android:name="com.aistudyos.app.presentation.settings.SettingsFragment"
+        android:label="Settings" />
+
+</navigation>
